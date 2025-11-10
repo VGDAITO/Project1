@@ -8,6 +8,9 @@ void AddMassiv(int& size, int* arr);
 void PrintMassiv(int* arr, int& size);
 void DeleteMassiv(int*& ptr);
 void EndNum(int*& ptr, int& size);
+void InsertNum(int*& ptr, int& size);
+void DeleteNum(int*& ptr, int& size);
+
 
 int main()
 {
@@ -20,9 +23,11 @@ int main()
 	AddMassiv(size, arr);
 	PrintMassiv(arr, size);
 	EndNum(arr, size);
+	InsertNum(arr, size);
+	DeleteNum(arr, size);
 	DeleteMassiv(arr);
 	
-	delete[]arr;
+	
 
 	return 0;
 }
@@ -68,8 +73,9 @@ void EndNum(int*& ptr, int& size)
 		ptr1[i] = ptr[i];
 	}
 
-	delete[] ptr;
-	ptr = ptr1;
+	
+	std::swap(ptr, ptr1);
+	
 	
 	std::cout << "\nВведите число: ";
 	std::cin >> num;
@@ -80,8 +86,94 @@ void EndNum(int*& ptr, int& size)
 
 	for (size_t i = 0; i < size; i++)
 	{
-		std::cout << ptr[i];
+		std::cout << ptr[i] << " ";
 	}
+	std::cout << "\n";
 	delete[]ptr1;
 	
+}
+void InsertNum(int*& ptr, int& size)
+{
+	int num;
+	int index;
+
+	std::cout << "Введите число которое хотите вставить: ";
+	std::cin >> num;
+	std::cout << "\n";
+	while (true)
+	{
+		std::cout << "Введите индекс куда хотите вставить: ";
+		std::cin >> index;
+		if (index < 0 || index > size)
+		{
+			std::cout << "Ошибка! Вышли за диапозон \n";
+		}
+		else
+		{
+			break;
+		}
+	}
+	int* ptr2 = new int[size + 1];
+
+	for (size_t i = 0; i < index; i++)
+	{
+		ptr2[i] = ptr[i];
+	}
+	ptr2[index] = num; 
+
+	for (size_t i = index; i < size; i++) 
+	{
+		ptr2[i + 1] = ptr[i];
+	}
+
+	std::swap(ptr, ptr2);
+	
+	size++;
+
+	for (size_t i = 0; i < size; i++)
+	{
+		std::cout << ptr[i] << " ";
+	}
+	std::cout << "\n";
+}
+void DeleteNum(int*& ptr, int& size)
+{
+	
+	int index;
+
+	while (true)
+	{
+		std::cout << "Введите индекс откуда хотите удалить: ";
+		std::cin >> index;
+		if (index < 0 || index > size)
+		{
+			std::cout << "Ошибка! Вышли за диапозон \n";
+		}
+		else
+		{
+			break;
+		}
+	}
+	int* ptr2 = new int[size - 1];
+
+	for (size_t i = 0; i < index; i++)
+	{
+		ptr2[i] = ptr[i];
+	}
+	delete ptr2[index];
+
+	for (size_t i = index; i < size; i++)
+	{
+		ptr2[i + 1] = ptr[i];
+	}
+
+	std::swap(ptr, ptr2);
+
+	size--;
+
+	for (size_t i = 0; i < size; i++)
+	{
+		std::cout << ptr[i] << " ";
+	}
+
 }
