@@ -102,7 +102,7 @@ void InsertNum(int*& ptr, int& size)
 	std::cout << "\n";
 	while (true)
 	{
-		std::cout << "Введите индекс куда хотите вставить счет от 0: ";
+		std::cout << "Введите индекс куда хотите вставить (счет от 0): ";
 		std::cin >> index;
 		if (index < 0 || index > size)
 		{
@@ -143,9 +143,9 @@ void DeleteNum(int*& ptr, int& size)
 
 	while (true)
 	{
-		std::cout << "Введите индекс откуда хотите удалить счет от 0: ";
+		std::cout << "Введите индекс откуда хотите удалить (счет от 0): ";
 		std::cin >> index;
-		if (index < 0 || index > size)
+		if (index < 0 || index >= size)
 		{
 			std::cout << "Ошибка! Вышли за диапозон \n";
 		}
