@@ -102,7 +102,7 @@ void InsertNum(int*& ptr, int& size)
 	std::cout << "\n";
 	while (true)
 	{
-		std::cout << "¬ведите индекс куда хотите вставить: ";
+		std::cout << "¬ведите индекс куда хотите вставить счет от 0: ";
 		std::cin >> index;
 		if (index < 0 || index > size)
 		{
@@ -143,7 +143,7 @@ void DeleteNum(int*& ptr, int& size)
 
 	while (true)
 	{
-		std::cout << "¬ведите индекс откуда хотите удалить: ";
+		std::cout << "¬ведите индекс откуда хотите удалить счет от 0: ";
 		std::cin >> index;
 		if (index < 0 || index > size)
 		{
@@ -154,20 +154,19 @@ void DeleteNum(int*& ptr, int& size)
 			break;
 		}
 	}
-	int* ptr2 = new int[size - 1];
+	int* ptr3 = new int[size - 1];
 
-	for (size_t i = 0; i < index; i++)
+	for (int i = 0; i < index; i++) 
 	{
-		ptr2[i] = ptr[i];
+		ptr3[i] = ptr[i];
 	}
-	delete ptr2[index];
-
-	for (size_t i = index; i < size; i++)
+	for (size_t i = index + 1; i < size; i++)
 	{
-		ptr2[i + 1] = ptr[i];
+		ptr3[i - 1] = ptr[i];
 	}
 
-	std::swap(ptr, ptr2);
+
+	std::swap(ptr, ptr3);
 
 	size--;
 
