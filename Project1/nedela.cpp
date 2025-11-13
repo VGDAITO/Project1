@@ -5,7 +5,7 @@
 
 int* MemoryAllocation(int& size);
 void AddMassiv(int& size, int* arr);
-void PrintMassiv(int* arr, int& size);
+void PrintMassiv(const int* arr, int& size);
 void DeleteMassiv(int*& ptr);
 void EndNum(int*& ptr, int& size);
 void InsertNum(int*& ptr, int& size);
@@ -50,7 +50,7 @@ void AddMassiv(int& size, int* arr)
 	}
 
 }
-void PrintMassiv(int* arr, int& size)
+void PrintMassiv(const int* arr, int& size)
 {
 	for (size_t i = 0; i < size; i++)
 	{
@@ -66,31 +66,22 @@ void EndNum(int*& ptr, int& size)
 	
 	int* ptr1 = new int[size + 1];
 	int num;
-
+	std::cout << "\n¬ведите число: ";
+	std::cin >> num;
 
 	for (size_t i = 0; i < size; i++)
 	{
 		ptr1[i] = ptr[i];
 	}
-
+	ptr1[size] = num;
 	
 	std::swap(ptr, ptr1);
 	
-	
-	std::cout << "\n¬ведите число: ";
-	std::cin >> num;
-	
 	size++;
-	ptr[size - 1] = num;
-
-
-	for (size_t i = 0; i < size; i++)
-	{
-		std::cout << ptr[i] << " ";
-	}
-	std::cout << "\n";
-	delete[]ptr1;
 	
+	delete[]ptr1;
+	PrintMassiv(ptr, size);
+	std::cout << "\n";
 }
 void InsertNum(int*& ptr, int& size)
 {
@@ -130,11 +121,10 @@ void InsertNum(int*& ptr, int& size)
 	
 	size++;
 
-	for (size_t i = 0; i < size; i++)
-	{
-		std::cout << ptr[i] << " ";
-	}
+	PrintMassiv(ptr, size);
+
 	std::cout << "\n";
+	delete[]ptr2;
 }
 void DeleteNum(int*& ptr, int& size)
 {
@@ -170,9 +160,7 @@ void DeleteNum(int*& ptr, int& size)
 
 	size--;
 
-	for (size_t i = 0; i < size; i++)
-	{
-		std::cout << ptr[i] << " ";
-	}
+	PrintMassiv(ptr, size);
 
+	delete[]ptr3;
 }
